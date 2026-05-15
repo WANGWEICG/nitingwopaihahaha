@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>你停我拍｜PWA App</title>
+  <meta name="theme-color" content="#101820" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="你停我拍" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root{--bg:#f5f7f8;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--green:#13b981;--green2:#0ea371;--yellow:#ffd166;--red:#ef4444;--blue:#3b82f6;--shadow:0 14px 40px rgba(17,24,39,.10);--radius:24px}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#e9fff6 0%,var(--bg) 32%);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}.phone{max-width:430px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 0 1px #ddd}header{padding:18px 18px 10px;background:linear-gradient(135deg,#0b1f24,#123f38);color:white;position:sticky;top:0;z-index:2;border-bottom-left-radius:28px;border-bottom-right-radius:28px}.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-weight:900;color:#111;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1)}.brand h1{font-size:22px;margin:0}.brand p{margin:2px 0 0;color:#cdeee2;font-size:12px}.pill{background:rgba(255,255,255,.14);padding:8px 10px;border-radius:999px;font-size:12px}.hero{margin-top:16px;display:grid;grid-template-columns:1fr 104px;gap:12px;align-items:end}.hero h2{font-size:25px;line-height:1.15;margin:0 0 8px}.hero p{font-size:13px;color:#d7fff0;margin:0}.hero .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:14px;text-align:center}.badge b{display:block;font-size:24px}.badge span{font-size:12px;color:#d7fff0}main{padding:16px 16px 92px}.screen{display:none}.screen.active{display:block}.grid3{display:grid;gap:12px}.type-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);cursor:pointer}.type-card .ico{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:27px}.type-card h3{margin:0;font-size:18px}.type-card p{margin:4px 0 0;color:var(--muted);font-size:13px}.type-card.selected{outline:3px solid rgba(19,185,129,.25);border-color:var(--green)}.section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:12px;color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}.steps{display:flex;gap:7px;margin:14px 0}.step{height:6px;flex:1;background:#d1d5db;border-radius:99px}.step.on{background:var(--green)}label{display:block;font-size:13px;color:#374151;margin:12px 0 6px;font-weight:700}input,select,textarea{width:100%;border:1px solid var(--line);background:#fafafa;border-radius:16px;padding:13px 14px;font-size:16px;outline:none}textarea{min-height:150px;resize:vertical;line-height:1.5}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:0;border-radius:18px;padding:15px 16px;font-size:16px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(135deg,var(--green),var(--green2));color:white}.dark{background:#101820;color:white}.ghost{background:white;border:1px solid var(--line);color:#111}.warn{background:#fff7df;color:#7a5200}.danger{background:#fff1f1;color:#991b1b}.blue{background:#eff6ff;color:#1d4ed8}.upload{border:2px dashed #b7d8ce;background:#f0fff9;border-radius:22px;padding:18px;text-align:center}.upload input{display:none}.upload b{display:block;margin-top:8px}.evidence-grid{display:grid;gap:10px}.evidence-slot{border:2px dashed #b7d8ce;background:#f0fff9;border-radius:22px;padding:14px;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;cursor:pointer}.evidence-slot input{display:none}.slot-thumb{width:72px;height:72px;border-radius:18px;background:#e5e7eb;overflow:hidden;display:grid;place-items:center;font-size:28px;color:var(--muted)}.slot-thumb img{width:100%;height:100%;object-fit:cover}.slot-title{font-weight:900;font-size:15px}.slot-desc{font-size:12px;color:var(--muted);line-height:1.45;margin-top:3px}.slot-status{font-size:12px;color:#047857;font-weight:800;margin-top:4px}.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.thumb{height:84px;border-radius:16px;background:#e5e7eb;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center}.thumb img{width:100%;height:100%;object-fit:cover}.check{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.check:last-child{border-bottom:0}.ok{color:var(--green);font-weight:900}.bad{color:var(--red);font-weight:900}.mini{font-size:12px;color:var(--muted);line-height:1.5}.report-box{white-space:pre-wrap;background:#0b1220;color:#e5e7eb;border-radius:18px;padding:14px;font-size:14px;line-height:1.55;max-height:260px;overflow:auto}.record{display:flex;gap:12px;align-items:center}.record .dot{width:42px;height:42px;border-radius:15px;background:#e9fff6;display:grid;place-items:center}.record h4{margin:0 0 4px;font-size:15px}.record p{margin:0;color:var(--muted);font-size:12px}.small-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.status{padding:10px 12px;border-radius:15px;background:#f3f4f6;font-size:12px;color:#374151;line-height:1.5}.install-card{background:linear-gradient(135deg,#fff7df,#ffffff);border:1px solid #ffe4a3}.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.show{display:flex}.sheet{max-width:430px;width:100%;background:white;border-top-left-radius:28px;border-top-right-radius:28px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 45px rgba(0,0,0,.18)}.sheet h2{margin:0 0 8px}.sheet ol{padding-left:22px;color:#374151;line-height:1.7}.sheet code{background:#f3f4f6;border-radius:8px;padding:2px 6px}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);max-width:430px;width:100%;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:3}nav button{border:0;background:transparent;padding:8px 4px;border-radius:16px;color:var(--muted);font-size:11px;font-weight:800}nav button b{display:block;font-size:20px;margin-bottom:2px}nav button.active{background:#e9fff6;color:#047857}.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#111827;color:white;padding:12px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92%;white-space:nowrap}.toast.show{opacity:1}.fab{position:fixed;right:calc(50% - 200px);bottom:84px;width:58px;height:58px;border-radius:22px;border:0;background:var(--green);color:white;font-size:26px;box-shadow:0 15px 30px rgba(19,185,129,.35)}@media(max-width:430px){.phone{box-shadow:none}.fab{right:18px}}
+
+    body.dark-mode{--bg:#0b1220;--card:#111827;--ink:#f9fafb;--muted:#9ca3af;--line:#243044;background:linear-gradient(180deg,#102c28 0%,#0b1220 32%)}
+    body.dark-mode .phone{background:var(--bg);box-shadow:0 0 0 1px #243044}
+    body.dark-mode input,body.dark-mode select,body.dark-mode textarea{background:#0f172a;color:#f9fafb;border-color:#243044}
+    body.dark-mode .ghost{background:#111827;color:#f9fafb;border-color:#243044}
+    body.dark-mode nav{background:rgba(17,24,39,.94);border-color:#243044}
+    body.dark-mode .sheet{background:#111827;color:#f9fafb}
+    body.dark-mode .status{background:#0f172a;color:#d1d5db}
+    .score-ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--score)*1%),#e5e7eb 0);margin:8px auto;position:relative}.score-ring:after{content:'';position:absolute;inset:8px;border-radius:50%;background:var(--card)}.score-ring b{position:relative;z-index:1;font-size:20px}.quality{display:grid;gap:8px}.quality-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.quality-item:last-child{border-bottom:0}.quality-item span{font-size:13px;color:var(--muted);line-height:1.45}.tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:800;background:#e9fff6;color:#047857}.tag.warn-tag{background:#fff7df;color:#7a5200}.tag.bad-tag{background:#fff1f1;color:#991b1b}
+  
+  
+    .profile-row{display:flex;align-items:center;gap:12px}.avatar{width:54px;height:54px;border-radius:19px;background:linear-gradient(135deg,var(--yellow),#fff);display:grid;place-items:center;font-weight:900;color:#111}.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.case-stat{background:#f9fafb;border:1px solid var(--line);border-radius:18px;padding:12px}.case-stat b{font-size:22px}.case-stat span{display:block;font-size:12px;color:var(--muted);margin-top:3px}.legal-box{font-size:12px;line-height:1.65;color:var(--muted);max-height:220px;overflow:auto;background:#f9fafb;border-radius:16px;padding:12px}.sync-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b;margin-right:6px}.sync-dot.on{background:var(--green)}body.dark-mode .case-stat,body.dark-mode .legal-box{background:#0f172a}
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <header><div class="top"><div class="brand"><div class="logo">停</div><div><h1>你停我拍</h1><p>守護專用車位・從你我開始</p></div></div><button class="pill" style="border:0;color:white" onclick="toggleDark()">🌙 深色</button><div class="pill">PWA v5</div></div><div class="hero"><div><h2>拍照、辨識、送件追蹤、雲端預留。</h2><p>母嬰、電動車、身障專用車位都能建立完整案件資料。</p></div><div class="badge"><b id="count">0</b><span>本機紀錄</span></div></div></header>
+    <main>
+      <section id="home" class="screen active"><div class="section-title"><h2>選擇檢舉類型</h2><span>Step 1</span></div><div class="grid3"><div class="type-card" data-type="母嬰／婦幼車位"><div class="ico" style="background:#fff4d6">🍼</div><div><h3>母嬰／婦幼車位</h3><p>未持識別證或疑似不當占用</p></div></div><div class="type-card" data-type="電動車充電專用車位"><div class="ico" style="background:#e9fff6">⚡</div><div><h3>電動車充電位</h3><p>燃油車占用、未充電占用</p></div></div><div class="type-card" data-type="身障專用停車位"><div class="ico" style="background:#eaf2ff">♿</div><div><h3>身障專用車位</h3><p>未見身障停車證疑似占用</p></div></div></div><div class="card install-card" style="margin-top:16px"><b>📲 可安裝到手機桌面</b><p class="mini">部署到 HTTPS 網址後，用 iPhone Safari 開啟，按分享 → 加入主畫面，就像 App 一樣使用。</p><button class="btn warn" onclick="showInstall()">查看安裝教學</button></div><div class="card"><b>v5 新增</b><p class="mini">Firebase 雲端預留、匿名會員模式、案件管理、隱私權與使用條款、上線前檢查表。UI 維持上一版風格。</p></div><div class="card"><b>使用提醒</b><p class="mini">請勿公開車牌或上傳社群公審。本工具只協助整理資料，實際送件以各縣市官方系統為準。</p></div></section>
+      <section id="capture" class="screen"><div class="steps"><div class="step on"></div><div class="step on"></div><div class="step"></div><div class="step"></div></div><div class="card"><div class="section-title" style="margin-top:0"><h2>拍照取證</h2><span id="chosenType">尚未選擇</span></div><div class="evidence-grid">
+  <label class="evidence-slot" for="platePhoto">
+    <div class="slot-thumb" id="plateThumb">🚘</div><div><div class="slot-title">車牌清楚照</div><div class="slot-desc">請拍到完整車牌，建議近距離橫拍。</div><div class="slot-status" id="platePhotoStatus">尚未上傳</div></div>
+    <input id="platePhoto" type="file" accept="image/*" capture="environment" />
+  </label>
+  <label class="evidence-slot" for="signPhoto">
+    <div class="slot-thumb" id="signThumb">🅿️</div><div><div class="slot-title">專用車位標示照</div><div class="slot-desc">請拍到地面標線、立牌或充電專用標示。</div><div class="slot-status" id="signPhotoStatus">尚未上傳</div></div>
+    <input id="signPhoto" type="file" accept="image/*" capture="environment" />
+  </label>
+  <label class="evidence-slot" for="scenePhoto">
+    <div class="slot-thumb" id="sceneThumb">📷</div><div><div class="slot-title">車輛與車格全景照</div><div class="slot-desc">請拍到車輛、車格位置與周邊環境。</div><div class="slot-status" id="scenePhotoStatus">尚未上傳</div></div>
+    <input id="scenePhoto" type="file" accept="image/*" capture="environment" />
+  </label>
+</div><div class="small-actions"><button class="btn blue" onclick="recognizePlate()">AI 車牌辨識</button><button class="btn ghost" onclick="getGPS()">取得定位</button></div><div id="ocrStatus" class="status" style="margin-top:10px">車牌辨識會讀取「車牌清楚照」，建議先上傳車牌照。</div></div><div class="card"><label>車牌號碼</label><input id="plate" placeholder="例：ABC-1234" oninput="updateChecks()" /><div class="row"><div><label>縣市</label><select id="city"><option>台北市</option><option>新北市</option><option>桃園市</option><option>台中市</option><option>台南市</option><option>高雄市</option><option>基隆市</option><option>新竹市</option><option>新竹縣</option><option>苗栗縣</option><option>彰化縣</option><option>南投縣</option><option>雲林縣</option><option>嘉義市</option><option>嘉義縣</option><option>屏東縣</option><option>宜蘭縣</option><option>花蓮縣</option><option>台東縣</option><option>國道</option><option>其他縣市</option></select></div><div><label>場所</label><input id="place" placeholder="例：某某百貨 B2" /></div></div><label>補充說明</label><input id="note" placeholder="例：現場未見識別證／車輛未充電" /></div><button class="btn primary" onclick="go('review')">下一步：檢查證據</button></section>
+      <section id="review" class="screen"><div class="steps"><div class="step on"></div><div class="step on"></div><div class="step on"></div><div class="step"></div></div><div class="card"><h2 style="margin-top:0">證據完整度</h2><div class="score-ring" id="scoreRing" style="--score:0"><b id="scoreText">0%</b></div><p class="mini" id="scoreHint" style="text-align:center">建議完成所有項目後再前往官方檢舉。</p><div class="check"><span>車位類型</span><b id="ckType" class="bad">未完成</b></div><div class="check"><span>三張證據照片</span><b id="ckPhoto" class="bad">未完成</b></div><div class="check"><span>車牌號碼</span><b id="ckPlate" class="bad">未完成</b></div><div class="check"><span>時間戳記</span><b class="ok" id="nowTime"></b></div><div class="check"><span>GPS 定位</span><b id="ckGps" class="bad">未完成</b></div><p class="mini" id="gpsText">尚未取得定位，可手動填寫場所後送件。</p></div><div class="card"><h2 style="margin-top:0">照片品質提示</h2><div class="quality" id="qualityList"><div class="mini">上傳照片後會自動檢查檔案大小與尺寸，提供送件前提醒。</div></div></div><button class="btn primary" onclick="generateReport();go('submit')">產生檢舉內容</button><button class="btn ghost" style="margin-top:10px" onclick="go('capture')">返回修改</button></section>
+      <section id="submit" class="screen"><div class="steps"><div class="step on"></div><div class="step on"></div><div class="step on"></div><div class="step on"></div></div><div class="card"><h2 style="margin-top:0">檢舉內容</h2><div id="report" class="report-box"></div><div class="small-actions"><button class="btn ghost" onclick="copyReport()">複製內容</button><button class="btn dark" onclick="saveRecord()">儲存紀錄</button></div><div class="small-actions"><button class="btn blue" onclick="downloadTxt()">匯出 TXT</button><button class="btn ghost" onclick="shareReport()">分享文字</button></div><button class="btn primary" style="margin-top:10px" onclick="downloadPDF()">產生 PDF 檢舉包</button></div><div class="card"><h2 style="margin-top:0">案件狀態</h2><label>目前狀態</label><select id="caseStatus" onchange="saveDraftStatus()"><option>草稿</option><option>已複製內容</option><option>已前往官方檢舉</option><option>已送出官方系統</option><option>需補件</option></select><p class="mini">狀態會隨本機紀錄一起保存，方便追蹤。</p></div><div class="card"><h2 style="margin-top:0">官方檢舉</h2><p class="mini">點擊後會開啟對應縣市官方陳情／檢舉系統，再貼上文字並上傳照片。</p><button class="btn primary" onclick="openOfficial()">前往官方檢舉</button><button class="btn ghost" style="margin-top:10px" onclick="openBackupOfficial()">開啟市政陳情備用入口</button><div id="officialFallback"></div></div></section>
+      <section id="records" class="screen"><div class="section-title"><h2>檢舉紀錄</h2><span>儲存在本機</span></div><div id="recordList"></div><button class="btn danger" onclick="clearRecords()">清除全部紀錄</button></section>
+
+      <section id="account" class="screen"><div class="section-title"><h2>會員與雲端</h2><span>v5</span></div><div class="card"><div class="profile-row"><div class="avatar">停</div><div><h2 style="margin:0">匿名測試模式</h2><p class="mini" style="margin:4px 0 0"><span id="syncDot" class="sync-dot"></span><span id="syncStatus">本機保存，尚未連接 Firebase</span></p></div></div><div class="small-actions"><button class="btn primary" onclick="mockLogin()">啟用匿名會員</button><button class="btn ghost" onclick="mockSync()">模擬雲端同步</button></div><p class="mini">正式上線時可接 Firebase Auth 匿名登入，讓使用者不用註冊也能跨裝置同步案件紀錄。</p></div><div class="card"><h2 style="margin-top:0">案件管理統計</h2><div class="case-grid"><div class="case-stat"><b id="statTotal">0</b><span>全部案件</span></div><div class="case-stat"><b id="statDraft">0</b><span>草稿</span></div><div class="case-stat"><b id="statSent">0</b><span>已送出/前往</span></div><div class="case-stat"><b id="statFix">0</b><span>需補件</span></div></div></div><div class="card"><h2 style="margin-top:0">Firebase 設定狀態</h2><p class="mini">目前 Demo 仍可完整離線使用。要正式雲端化時，請到 <code>firebase-config.js</code> 貼上 Firebase 專案設定，再把同步函式接上 Firestore。</p><button class="btn blue" onclick="showFirebaseGuide()">查看接 Firebase 步驟</button></div></section>
+      <section id="legal" class="screen"><div class="section-title"><h2>隱私權與條款</h2><span>上線必備</span></div><div class="card"><h2 style="margin-top:0">隱私權重點</h2><div class="legal-box">本服務僅協助使用者整理檢舉資料。照片、車牌、GPS、時間與案件內容在未啟用雲端前僅儲存在使用者裝置。使用者送往官方系統前，應自行確認資料正確並遵守個資與相關法令。請勿將車牌或照片公開於社群平台進行公審。</div></div><div class="card"><h2 style="margin-top:0">使用條款重點</h2><div class="legal-box">你停我拍不是政府機關，也不保證案件一定成立。本工具產生的文字與 PDF 僅供送件輔助，實際裁罰與受理依各縣市主管機關規定。使用者應以真實、合法、安全方式拍攝，不得妨礙交通、侵入私人場域或與他人發生衝突。</div></div><div class="card"><h2 style="margin-top:0">上線前檢查表</h2><div class="check"><span>官方檢舉連結</span><b class="ok">已建立</b></div><div class="check"><span>PWA 安裝設定</span><b class="ok">已建立</b></div><div class="check"><span>隱私權/條款頁</span><b class="ok">已建立</b></div><div class="check"><span>Firebase 真實專案</span><b class="bad">待設定</b></div></div></section>
+      <section id="guide" class="screen"><div class="card"><h2 style="margin-top:0">檢舉小幫手</h2><p class="mini">建議拍攝：1. 車牌清楚照 2. 專用車位標示 3. 車輛與車格全景 4. 現場告示牌。送件前確認日期、地點、車號與照片都完整。</p><button class="btn warn" onclick="showInstall()">手機安裝教學</button><button class="btn ghost" style="margin-top:10px" onclick="go('legal')">隱私權與使用條款</button><button class="btn primary" style="margin-top:10px" onclick="go('home')">開始建立案件</button></div><div class="card"><h2 style="margin-top:0">PDF 檢舉包</h2><p class="mini">PDF 會整理案件資料與三張照片，方便留存。官方系統仍需依規定上傳照片與填寫資料。</p></div><div class="card"><h2 style="margin-top:0">車牌辨識注意</h2><p class="mini">目前使用瀏覽器端 OCR，照片越清楚越準。若辨識結果不完整，可直接手動修正車牌欄位。正式版可再升級 Google Vision 或雲端辨識。</p></div></section>
+    </main><button class="fab" onclick="go('home')">＋</button><nav><button class="active" data-nav="home" onclick="go('home')"><b>🏠</b>首頁</button><button data-nav="capture" onclick="go('capture')"><b>📷</b>拍照</button><button data-nav="records" onclick="go('records')"><b>🗂️</b>紀錄</button><button data-nav="account" onclick="go('account')"><b>👤</b>會員</button><button data-nav="guide" onclick="go('guide')"><b>❔</b>教學</button></nav>
+  </div><div class="toast" id="toast">完成</div><div class="modal" id="installModal" onclick="hideInstall(event)"><div class="sheet"><h2>安裝到手機桌面</h2><ol><li>先把此專案部署到 GitHub Pages 或 HTTPS 網址。</li><li>iPhone 使用 Safari 打開網址。</li><li>點下方分享按鈕。</li><li>選擇「加入主畫面」。</li><li>桌面會出現「你停我拍」App icon。</li></ol><button class="btn primary" onclick="document.getElementById('installModal').classList.remove('show')">知道了</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+let selectedType='', photoCount=0, gps='', lastReport='', firstPhoto=null, lastRecordId=null;
+const photoMeta={plate:null,sign:null,scene:null};
+const evidencePhotos={plate:null,sign:null,scene:null};
+const officialLinks={
+  "台北市": {traffic:"https://prsweb.tcpd.gov.tw/", backup:"https://1999.gov.taipei/"},
+  "新北市": {traffic:"https://tvrs.ntpd.gov.tw/Home/Report", backup:"https://service.ntpc.gov.tw/"},
+  "桃園市": {traffic:"https://tvrweb.typd.gov.tw:3444/", backup:"https://1999.tycg.gov.tw/"},
+  "台中市": {traffic:"https://tvrweb.police.taichung.gov.tw/", backup:"https://talk.taichung.gov.tw/"},
+  "台南市": {traffic:"https://www.tnpd.gov.tw/", backup:"https://1999.tainan.gov.tw/"},
+  "高雄市": {traffic:"https://policemail.kcg.gov.tw/Statement.aspx", backup:"https://1999.kcg.gov.tw/"},
+  "基隆市": {traffic:"https://tptv.klg.gov.tw/", backup:"https://www.klcg.gov.tw/"},
+  "新竹市": {traffic:"https://tra.hccp.gov.tw/hsin/cases/statement", backup:"https://bossmail.hccg.gov.tw/"},
+  "新竹縣": {traffic:"https://traffic.hchpb.gov.tw/ReportStep1.aspx", backup:"https://www.hsinchu.gov.tw/"},
+  "苗栗縣": {traffic:"https://trv.mpb.gov.tw/", backup:"https://www.miaoli.gov.tw/"},
+  "彰化縣": {traffic:"https://traffic.chpb.gov.tw/", backup:"https://www.chcg.gov.tw/"},
+  "南投縣": {traffic:"https://jiaowei.ncpb.gov.tw/", backup:"https://www.nantou.gov.tw/"},
+  "雲林縣": {traffic:"https://www.ylhpb.gov.tw/", backup:"https://www.yunlin.gov.tw/"},
+  "嘉義市": {traffic:"https://www.ccpb.gov.tw/", backup:"https://www.chiayi.gov.tw/"},
+  "嘉義縣": {traffic:"https://www.ccpb.gov.tw/", backup:"https://www.cyhg.gov.tw/"},
+  "屏東縣": {traffic:"https://trafficmailbox.ptpolice.gov.tw/", backup:"https://www.pthg.gov.tw/"},
+  "宜蘭縣": {traffic:"https://ppl.report.ilcpb.gov.tw/", backup:"https://www.e-land.gov.tw/"},
+  "花蓮縣": {traffic:"https://hlpb.twgov.mobi/", backup:"https://www.hl.gov.tw/"},
+  "台東縣": {traffic:"https://www.ttcpb.gov.tw/", backup:"https://www.taitung.gov.tw/"},
+  "國道": {traffic:"https://wos.hpb.gov.tw/RV", backup:"https://www.hpb.npa.gov.tw/"},
+  "其他縣市": {traffic:"https://eviolation.sipa.gov.tw/eViolation/areainfo.jsp", backup:"https://www.gov.tw/"}
+};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));updateChecks(); if(id==='records') renderRecords();}
+document.querySelectorAll('.type-card').forEach(c=>c.onclick=()=>{document.querySelectorAll('.type-card').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');selectedType=c.dataset.type;document.getElementById('chosenType').textContent=selectedType;toast('已選擇：'+selectedType);go('capture')});
+function bindEvidenceInput(inputId,key,thumbId,statusId,label){
+  const input=document.getElementById(inputId);
+  if(!input)return;
+  input.onchange=e=>{
+    const file=e.target.files&&e.target.files[0];
+    if(!file)return;
+    evidencePhotos[key]=file;
+    if(key==='plate') firstPhoto=file;
+    const thumb=document.getElementById(thumbId);
+    thumb.innerHTML='';
+    const img=document.createElement('img');
+    img.onload=()=>{photoMeta[key]={size:file.size,width:img.naturalWidth,height:img.naturalHeight,name:file.name}; updateQuality();};
+    img.src=URL.createObjectURL(file);
+    thumb.appendChild(img);
+    document.getElementById(statusId).textContent='已上傳：'+label;
+    updatePhotoCount();
+    toast(label+'已加入');
+  };
+}
+function updatePhotoCount(){photoCount=Object.values(evidencePhotos).filter(Boolean).length;updateChecks()}
+bindEvidenceInput('platePhoto','plate','plateThumb','platePhotoStatus','車牌照');
+bindEvidenceInput('signPhoto','sign','signThumb','signPhotoStatus','標示照');
+bindEvidenceInput('scenePhoto','scene','sceneThumb','scenePhotoStatus','全景照');
+function updateChecks(){const hasType=!!selectedType, hasPhoto=photoCount>=3, hasPlate=!!document.getElementById('plate').value.trim(), hasGps=!!gps;setCheck('ckType',hasType);setCheck('ckPhoto',hasPhoto);setCheck('ckPlate',hasPlate);setCheck('ckGps',hasGps);document.getElementById('nowTime').textContent=new Date().toLocaleString('zh-TW'); const score=[hasType,hasPhoto,hasPlate,true,hasGps].filter(Boolean).length*20; const ring=document.getElementById('scoreRing'); if(ring){ring.style.setProperty('--score',score);document.getElementById('scoreText').textContent=score+'%';document.getElementById('scoreHint').textContent=score>=80?'案件資料接近完整，可以產生檢舉包。':'建議補齊照片、車牌與定位，送件成功率更高。'} updateQuality()}
+function setCheck(id, ok){const el=document.getElementById(id); if(!el)return; el.textContent=ok?'完成':'未完成'; el.className=ok?'ok':'bad'}
+async function recognizePlate(){if(!firstPhoto){toast('請先上傳車牌照片');return}const status=document.getElementById('ocrStatus'); if(!window.Tesseract){status.textContent='OCR 載入失敗，請確認網路或部署後再試。';return}status.textContent='AI 正在辨識車牌，請稍候...';try{const res=await Tesseract.recognize(firstPhoto,'eng',{logger:m=>{if(m.status) status.textContent='AI 辨識中：'+m.status+(m.progress?` ${Math.round(m.progress*100)}%`:'')}});const raw=res.data.text.toUpperCase();const candidates=(raw.match(/[A-Z0-9]{2,4}[-\s]?[A-Z0-9]{2,4}/g)||[]).map(x=>x.replace(/\s/g,'-'));const plate=candidates.find(x=>/[A-Z]/.test(x)&&/[0-9]/.test(x))||'';if(plate){document.getElementById('plate').value=plate;status.textContent='辨識結果：'+plate+'（可手動修正）';toast('車牌辨識完成')}else{status.textContent='沒有抓到明確車牌，請手動輸入。原始結果：'+raw.slice(0,80);toast('請手動修正車牌')}updateChecks()}catch(e){status.textContent='辨識失敗，請改用更清楚照片或手動輸入。';toast('辨識失敗')}}
+function getGPS(){if(!navigator.geolocation){toast('此裝置不支援定位');return}toast('正在取得定位');navigator.geolocation.getCurrentPosition(pos=>{gps=`${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`;document.getElementById('gpsText').textContent='定位：'+gps;updateChecks();toast('定位完成')},()=>toast('定位失敗，請手動填寫地點'),{enableHighAccuracy:true,timeout:10000,maximumAge:0})}
+function generateReport(){const type=selectedType||'專用車位';const plate=document.getElementById('plate').value||'未填寫';const city=document.getElementById('city').value;const place=document.getElementById('place').value||'未填寫';const note=document.getElementById('note').value||'無';const t=new Date().toLocaleString('zh-TW');lastReport=`檢舉類型：${type}\n檢舉時間：${t}\n縣市：${city}\n地點：${place}\nGPS：${gps||'未取得'}\n車牌號碼：${plate}\n照片附件：${photoCount} 張（車牌照、標示照、全景照）\n\n違規事項：\n本人於上述時間地點，發現車號 ${plate} 車輛疑似占用「${type}」。現場有專用車位標示，檢附照片供主管機關查證。\n\n補充說明：${note}\n\n聲明：本案件僅供主管機關查證，未公開車牌或作為網路公審用途。`;document.getElementById('report').textContent=lastReport}
+function copyReport(){if(!lastReport)generateReport();navigator.clipboard.writeText(lastReport).then(()=>toast('已複製檢舉內容')).catch(()=>toast('複製失敗'))}
+function saveRecord(){if(!lastReport)generateReport();let list=JSON.parse(localStorage.getItem('parkingReports')||'[]');list.unshift({type:selectedType,plate:document.getElementById('plate').value,city:document.getElementById('city').value,time:new Date().toLocaleString('zh-TW'),status:document.getElementById('caseStatus')?.value||'草稿',report:lastReport});localStorage.setItem('parkingReports',JSON.stringify(list));lastRecordId=0;renderRecords();toast('已儲存紀錄')}
+
+function updateQuality(){
+  const box=document.getElementById('qualityList'); if(!box)return;
+  const names={plate:'車牌照',sign:'標示照',scene:'全景照'};
+  const keys=['plate','sign','scene'];
+  box.innerHTML='';
+  keys.forEach(k=>{
+    const m=photoMeta[k];
+    let tag='<span class="tag bad-tag">未上傳</span>', text='請補上這張照片。';
+    if(m){
+      const minSide=Math.min(m.width,m.height);
+      const goodSize=m.size>180000 && minSide>=700;
+      tag=goodSize?'<span class="tag">清晰度佳</span>':'<span class="tag warn-tag">建議重拍</span>';
+      text=`尺寸 ${m.width}×${m.height}，檔案 ${(m.size/1024).toFixed(0)} KB。${goodSize?'送件留存足夠。':'建議靠近拍、保持水平、避免反光。'}`;
+    }
+    const div=document.createElement('div'); div.className='quality-item';
+    div.innerHTML=`<div><b>${names[k]}</b><br><span>${text}</span></div>${tag}`;
+    box.appendChild(div);
+  })
+}
+function toggleDark(){document.body.classList.toggle('dark-mode');localStorage.setItem('darkMode',document.body.classList.contains('dark-mode')?'1':'0')}
+if(localStorage.getItem('darkMode')==='1')document.body.classList.add('dark-mode');
+async function fileToDataUrl(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+async function downloadPDF(){
+  if(!lastReport)generateReport();
+  try{
+    const imgs=[];
+    for(const [k,label] of [['plate','車牌清楚照'],['sign','專用車位標示照'],['scene','車輛與車格全景照']]){
+      if(evidencePhotos[k]) imgs.push({label,src:await fileToDataUrl(evidencePhotos[k])});
+    }
+    const w=window.open('','_blank');
+    if(!w){toast('瀏覽器擋住視窗，請允許彈出視窗');return}
+    const escaped=lastReport.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+    w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>你停我拍-檢舉包</title><style>body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:24px;color:#111}h1{font-size:24px}pre{white-space:pre-wrap;line-height:1.65;background:#f5f7f8;padding:16px;border-radius:12px}.photo{page-break-inside:avoid;margin:18px 0}.photo img{max-width:100%;border-radius:10px;border:1px solid #ddd}.note{font-size:12px;color:#666}@media print{button{display:none}body{padding:0}.photo{break-inside:avoid}}
+    .profile-row{display:flex;align-items:center;gap:12px}.avatar{width:54px;height:54px;border-radius:19px;background:linear-gradient(135deg,var(--yellow),#fff);display:grid;place-items:center;font-weight:900;color:#111}.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.case-stat{background:#f9fafb;border:1px solid var(--line);border-radius:18px;padding:12px}.case-stat b{font-size:22px}.case-stat span{display:block;font-size:12px;color:var(--muted);margin-top:3px}.legal-box{font-size:12px;line-height:1.65;color:var(--muted);max-height:220px;overflow:auto;background:#f9fafb;border-radius:16px;padding:12px}.sync-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b;margin-right:6px}.sync-dot.on{background:var(--green)}body.dark-mode .case-stat,body.dark-mode .legal-box{background:#0f172a}
+  </style></head><body><button onclick="window.print()" style="padding:12px 18px;border:0;border-radius:12px;background:#13b981;color:white;font-weight:800">列印 / 儲存成 PDF</button><h1>你停我拍｜檢舉包</h1><p class="note">請依官方系統規定送件，本檔僅供整理與留存。</p><pre>${escaped}</pre>${imgs.map(x=>`<div class="photo"><h2>${x.label}</h2><img src="${x.src}"></div>`).join('')}<script>setTimeout(()=>window.print(),600)<\/script></body></html>`);
+    w.document.close();
+    toast('已開啟 PDF 檢舉包');
+  }catch(e){toast('PDF 檢舉包產生失敗，請改用 TXT')}
+}
+
+function saveDraftStatus(){if(lastRecordId!==null){let list=JSON.parse(localStorage.getItem('parkingReports')||'[]'); if(list[lastRecordId]){list[lastRecordId].status=document.getElementById('caseStatus').value; localStorage.setItem('parkingReports',JSON.stringify(list)); renderRecords();}}}
+
+function renderRecords(){const list=JSON.parse(localStorage.getItem('parkingReports')||'[]');document.getElementById('count').textContent=list.length; updateStats();const el=document.getElementById('recordList');el.innerHTML=list.length?'':'<div class="card mini">目前沒有紀錄。</div>';list.forEach((r,i)=>{const d=document.createElement('div');d.className='card record';d.onclick=()=>{lastRecordId=i;lastReport=r.report;document.getElementById('report').textContent=lastReport;const st=document.getElementById('caseStatus'); if(st)st.value=r.status||'草稿';go('submit')};d.innerHTML=`<div class="dot">${r.type&&r.type.includes('電')?'⚡':r.type&&r.type.includes('身')?'♿':'🍼'}</div><div><h4>${r.type||'專用車位'}｜${r.plate||'未填車牌'}</h4><p>${r.city}・${r.time}・${r.status||'草稿'}</p></div>`;el.appendChild(d)})}
+
+function mockLogin(){localStorage.setItem('mockUser','匿名使用者-'+Math.random().toString(36).slice(2,7).toUpperCase());document.getElementById('syncStatus').textContent='已啟用匿名測試會員：'+localStorage.getItem('mockUser');toast('匿名會員已啟用')}
+function mockSync(){localStorage.setItem('mockSyncedAt',new Date().toLocaleString('zh-TW'));const dot=document.getElementById('syncDot');if(dot)dot.classList.add('on');document.getElementById('syncStatus').textContent='已模擬同步：'+localStorage.getItem('mockSyncedAt');toast('已模擬雲端同步')}
+function showFirebaseGuide(){alert('Firebase 接入步驟：\n1. 到 Firebase Console 建立專案\n2. 啟用 Authentication 匿名登入\n3. 啟用 Firestore Database\n4. 複製 Web App config 到 firebase-config.js\n5. 將 saveRecord / renderRecords 改成 Firestore 讀寫');}
+function updateStats(){const list=JSON.parse(localStorage.getItem('parkingReports')||'[]');const by=s=>list.filter(x=>(x.status||'草稿').includes(s)).length;const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};set('statTotal',list.length);set('statDraft',by('草稿'));set('statSent',list.filter(x=>['已前往官方檢舉','已送出官方系統'].includes(x.status)).length);set('statFix',by('需補件'));const saved=localStorage.getItem('mockUser'); if(saved&&document.getElementById('syncStatus')) document.getElementById('syncStatus').textContent='匿名測試會員：'+saved;}
+function clearRecords(){if(confirm('確定清除全部本機紀錄？')){localStorage.removeItem('parkingReports');renderRecords();toast('已清除')}}
+function openOfficial(){
+  const city=document.getElementById('city').value;
+  const item=officialLinks[city]||officialLinks['其他縣市'];
+  if(!lastReport) generateReport();
+  navigator.clipboard?.writeText(lastReport).then(()=>toast('已複製內容，請到官方頁貼上並上傳照片')).catch(()=>toast('請手動複製內容'));
+  const st=document.getElementById('caseStatus'); if(st)st.value='已前往官方檢舉'; saveDraftStatus(); const w=window.open(item.traffic,'_blank','noopener');
+  if(!w){toast('瀏覽器擋住跳轉，請按下方備用連結'); showOfficialLink(item.traffic, item.backup);}
+}
+function showOfficialLink(url, backup){
+  const box=document.getElementById('officialFallback');
+  if(!box) return;
+  box.innerHTML=`<div class="status" style="margin-top:10px">若沒有自動開啟，請點：<br><a href="${url}" target="_blank" rel="noopener">開啟交通違規檢舉系統</a><br><a href="${backup}" target="_blank" rel="noopener">開啟市政陳情／1999 備用入口</a></div>`;
+}
+function openBackupOfficial(){const city=document.getElementById('city').value;const item=officialLinks[city]||officialLinks['其他縣市'];window.open(item.backup,'_blank','noopener');showOfficialLink(item.traffic,item.backup)}
+function downloadTxt(){if(!lastReport)generateReport();const blob=new Blob([lastReport],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='你停我拍-檢舉內容.txt';a.click();URL.revokeObjectURL(a.href);}
+async function shareReport(){if(!lastReport)generateReport();if(navigator.share){try{await navigator.share({title:'你停我拍 檢舉內容',text:lastReport});}catch(e){}}else copyReport()}
+function showInstall(){document.getElementById('installModal').classList.add('show')}function hideInstall(e){if(e.target.id==='installModal')e.target.classList.remove('show')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+renderRecords();updateStats();setInterval(updateChecks,1000);
+</script>
+</body></html>
