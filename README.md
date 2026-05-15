@@ -1,5 +1,7 @@
 # 你停我拍 v6｜AI 強化 PWA
 
+https://wangweicg.github.io/nitingwopaihahaha/
+
 這版延續 v5 UI，不大改風格，新增：
 
 - 車牌自動格式化
